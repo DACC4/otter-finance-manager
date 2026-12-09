@@ -1,8 +1,8 @@
 # uv as a named stage: Dependabot only tracks images on FROM lines.
-FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 
 # ── builder ────────────────────────────────────────────────────────────────
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 
 COPY --from=uv /uv /usr/local/bin/uv
 
@@ -26,7 +26,7 @@ RUN uv sync --frozen --no-dev
 RUN DJANGO_SECRET_KEY=collectstatic-build-only .venv/bin/python manage.py collectstatic --noinput
 
 # ── runtime ────────────────────────────────────────────────────────────────
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
