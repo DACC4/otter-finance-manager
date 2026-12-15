@@ -1,5 +1,5 @@
 # uv as a named stage: Dependabot only tracks images on FROM lines.
-FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 
 # ── builder ────────────────────────────────────────────────────────────────
 FROM python:3.15-slim AS builder
